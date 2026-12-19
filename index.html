@@ -1,0 +1,69 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+
+<script>
+// Set the date we're counting down to
+var targetDate = new Date("Aug 1, 2027 00:00:00").getTime();
+var startWaitDate = new Date("Jul 20, 2026 11:00:00").getTime();
+var startProcessDate = new Date("Nov 10, 2025 19:00:00").getTime();
+
+// Update the count down every 1 second
+var x = setInterval(function() {
+
+  // Get today's date and time
+  var now = new Date().getTime();
+
+  // Find the distance between now and the count down date
+  var distanceFromStart = (now - startWaitDate);
+  var distanceFromProcess = (now - startProcessDate);
+  var distanceToTarget = targetDate - now;
+
+  // Time calculations for days, hours, minutes and seconds
+  var daysToGo = Math.floor(distanceToTarget / (1000 * 60 * 60 * 24));
+
+  var daysSinceStart = Math.floor(distanceFromStart / (1000 * 60 * 60 * 24));
+  var hoursSinceStart = Math.floor((distanceFromStart % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+  var daysSinceProcess = Math.floor(distanceFromProcess / (1000 * 60 * 60 * 24));
+  var hoursSinceProcess = Math.floor((distanceFromProcess % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+  // Display the result in the element with id="demo"
+  document.getElementById("TimeToGo").innerHTML = daysToGo + " Days"
+  document.getElementById("TimeSince").innerHTML = daysSinceStart + " Days, " + hoursSinceStart + " Hours"
+  document.getElementById("TimeProcess").innerHTML = daysSinceProcess + " Days, " + hoursSinceProcess + " Hours"
+
+  // If the count down is finished, write some text
+  if (distanceToTarget < 0) {
+    clearInterval(x);
+    document.getElementById("TimeToGo").innerHTML = "EXPIRED";
+  }
+}, 1000);
+</script>
+
+<h1 style="display: inline">
+  Approximately
+  <span id="TimeToGo" style="color: crimson;"></span> 
+  <a type="button" style="color: wheat;" data-bs-toggle="dialog" data-bs-target="#exampleDialog">
+  (?)
+  </a>
+<dialog class="dialog" id="exampleDialog" aria-labelledby="exampleDialogLabel">
+    Exact planning of the surgery date will only be done "about 6-8 weeks" in advance, so the date is approximate based on their "planned for around July 2027" assessment over the phone as of November 2026.
+</dialog>
+
+</h1> <br>
+remaining until bottom surgery. <br><br>
+I have been on the surgery waiting list for <span id="TimeSince" style="color: crimson;"></span> already. <br>
+The entire process since the first contact has taken <span id="TimeProcess" style="color: crimson;"></span> so far. <br>
+This is my attempt to stay sane during the wait as the world burns down around us. <br>
+<br>
+
+<!--- START OF MAIN CONTENT -->
+
+<div class="card" style="max-width: 80%;">
+  <div class="card-body">
+    <h4 class="card-title">T-224(?) days</h4>
+    <p class="card-subtitle fg-3">December 19, 2026</p>
+    <p class="card-text">Hello, World!</p>
+  </div>
+</div>
+<br>
